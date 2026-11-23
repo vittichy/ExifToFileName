@@ -29,6 +29,7 @@ namespace ExifToFileName
         }
 
         [Browsable(true)] /* ! umozni editaci v designerovi ! */
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public string SelectedFolder
         {
             get { return TBSelectedName.Text.Trim(); }
@@ -36,6 +37,7 @@ namespace ExifToFileName
         }
 
         [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Environment.SpecialFolder RootFolder
         {
             get { return _RootFolder; }
@@ -43,6 +45,7 @@ namespace ExifToFileName
         }
 
         [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public bool ShowNewFolderButton
         {
             get { return _ShowNewFolderButton; }
@@ -50,6 +53,7 @@ namespace ExifToFileName
         }
 
         [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public string Caption
         {
             get { return LDescription.Text; }
@@ -57,6 +61,7 @@ namespace ExifToFileName
         }
 
         [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public ContentAlignment CaptionTextAlign
         {
             get { return LDescription.TextAlign; }
@@ -65,11 +70,12 @@ namespace ExifToFileName
 
         // nastaveni sirky labelu - o co je delsi, o to vic se zkracuje TextBox ! musim ho prepocist rucne !
         [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int CaptionWidth
         {
             get 
             { 
-                return LDescription.Width; 
+                return LDescription.Width;
             }
             set 
             { 
