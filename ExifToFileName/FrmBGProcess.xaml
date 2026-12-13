@@ -19,7 +19,7 @@
         </Grid.ColumnDefinitions>
 
         <ProgressBar x:Name="PBar" Grid.Row="0" Grid.Column="0" Height="24" Minimum="0" Maximum="100" />
-        <Button x:Name="BStop" Grid.Row="0" Grid.Column="1" Height="40" Margin="12,0,0,0" FontWeight="Bold" Content="S t o p" Click="BStop_Click" />
+        <Button x:Name="BStop" Grid.Row="0" Grid.Column="1" Height="24" Margin="12,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" FontWeight="Bold" Content="S t o p" Click="BStop_Click" />
         <TextBlock x:Name="LProcessMessage" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" Text="" />
     </Grid>
 </Window>
