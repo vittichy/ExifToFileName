@@ -14,6 +14,29 @@ namespace ExifToFileName
 {
     public partial class FrmBGProcess : Window
     {
+        private const string DefaultProcessTitle = "Process ...";
+        private const string ArchiveCrcTitle = "Calculating archive CRC";
+
+        public static readonly DependencyProperty ProcessTitleProperty = DependencyProperty.Register(
+            nameof(ProcessTitle),
+            typeof(string),
+            typeof(FrmBGProcess),
+            new PropertyMetadata(DefaultProcessTitle, OnProcessTitleChanged));
+
+        public string ProcessTitle
+        {
+            get => (string)GetValue(ProcessTitleProperty);
+            set => SetValue(ProcessTitleProperty, value);
+        }
+
+        private static void OnProcessTitleChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is FrmBGProcess window)
+            {
+                window.Title = e.NewValue as string ?? string.Empty;
+            }
+        }
+
         private readonly BackgroundWorker _worker;
         private LinkClass LinkParams;
 
@@ -27,15 +50,23 @@ namespace ExifToFileName
         /// </summary>
         List<FileProp> CRCList = new List<FileProp>();
 
-        /// <summary>
-        /// Seznam CRC souboru v archivu - kvuli duplicitam
-        /// </summary>
-        private Dictionary<string, long> ArchiveCrcs = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+        private sealed class ProcessProgressState
+        {
+            public bool IsArchiveCrcPhase { get; }
+            public string Message { get; }
+
+            public ProcessProgressState(bool isArchiveCrcPhase, string message)
+            {
+                IsArchiveCrcPhase = isArchiveCrcPhase;
+                Message = message;
+            }
+        }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         public FrmBGProcess()
         {
             InitializeComponent();
+            ProcessTitle = DefaultProcessTitle;
             LProcessMessage.Text = "";
 
             _worker = new BackgroundWorker
@@ -88,14 +119,14 @@ namespace ExifToFileName
             // DoWork event handler to a specific instance of BackgroundWorker. Instead, you should access 
             // your BackgroundWorker by casting the sender parameter in your DoWork event handler.
 
-			ArchiveCrcs = CalculateArchiveCrcs(AWorker, e);
+			LinkParams.ArchiveCrcs = CalculateArchiveCrcs(AWorker, e);
 			if (e.Cancel)
 			{
 				return;
 			}
 
 			// nacteni seznamu souboru
-			AWorker.ReportProgress(50, "Searching for source files...");
+			AWorker.ReportProgress(0, new ProcessProgressState(false, "Searching for source files..."));
 
 			// seznam adresaru, koncicich mezerami ... ty .net neumi zpracovat :-/ otrimuje je a pak hlasi, ze neexistuji :-)
 			var ErrorPaths = new List<string>();
@@ -119,9 +150,7 @@ namespace ExifToFileName
             int i = 0;
             foreach (string FileName in Files)
             {
-                // prubeh procesu do pgbaru + labelu => reportuju v %
-                int Ratio = 50 + ((++i * 50) / Files.Count);
-                AWorker.ReportProgress(Ratio, UserMsg(FileName, Files.Count, PicCount + 1, NoExifCount, StartTime));
+                i++;
 
                 // TODO check known filetype (JPEG, HEIC???...)
 
@@ -140,6 +169,9 @@ namespace ExifToFileName
                             LinkParams.IgnoreSubfolder,
                             ref PicCount, ref NoExifCount, ref PicFileNames, ref ErrorLog);
 
+                int Ratio = CalculatePhaseProgress(i, Files.Count);
+                AWorker.ReportProgress(Ratio, new ProcessProgressState(false, UserMsg(FileName, Files.Count, i, NoExifCount, StartTime, Ratio)));
+
                 // nebyl zmacknut cancel ??
                 if (AWorker.CancellationPending)
                 {
@@ -150,7 +182,7 @@ namespace ExifToFileName
 
             if (Files.Count == 0)
             {
-                AWorker.ReportProgress(100, "No source files found.");
+                AWorker.ReportProgress(100, new ProcessProgressState(false, "No source files found."));
             }
         }
 
@@ -165,7 +197,7 @@ namespace ExifToFileName
                 throw new DirectoryNotFoundException("Archive folder does not exist: " + archiveRoot);
             }
 
-            worker.ReportProgress(0, "Scanning archive files for CRC...");
+            worker.ReportProgress(0, new ProcessProgressState(true, "Scanning archive files for CRC..."));
 
             var errorPaths = new List<string>();
             List<string> files;
@@ -204,21 +236,21 @@ namespace ExifToFileName
                     AddErrorLog(ref ErrorLog, fileName, ex);
                 }
 
-                int ratio = ((i + 1) * 50) / files.Count;
+                int ratio = CalculatePhaseProgress(i + 1, files.Count);
                 if (i == 0 || i == files.Count - 1 || i % reportEvery == 0)
                 {
                     string relativeFileName = Path.GetRelativePath(Path.GetFullPath(archiveRoot), fullPath);
-                    worker.ReportProgress(ratio, "Calculating archive CRC (" + (i + 1) + "/" + files.Count + "): ... " + relativeFileName);
+                    worker.ReportProgress(ratio, new ProcessProgressState(true, $"[{i + 1}/{files.Count}] ({ratio}%) ... {relativeFileName}"));
                 }
             }
 
             if (files.Count == 0)
             {
-                worker.ReportProgress(50, "Archive contains no files.");
+                worker.ReportProgress(100, new ProcessProgressState(true, "Archive contains no files."));
             }
             else
             {
-                worker.ReportProgress(50, "Archive CRC complete: " + archiveCrcs.Count + " file(s).");
+                worker.ReportProgress(100, new ProcessProgressState(true, "Archive CRC complete: " + archiveCrcs.Count + " file(s)."));
             }
 
             return archiveCrcs;
@@ -229,9 +261,18 @@ namespace ExifToFileName
         //
         private void BGWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-            PBar.Foreground = e.ProgressPercentage < 50
-                ? System.Windows.Media.Brushes.Orange
-                : System.Windows.Media.Brushes.Green;
+            if (e.UserState is ProcessProgressState progressState)
+            {
+                ProcessTitle = progressState.IsArchiveCrcPhase
+                    ? ArchiveCrcTitle
+                    : DefaultProcessTitle;
+
+                PBar.Foreground = progressState.IsArchiveCrcPhase
+                    ? System.Windows.Media.Brushes.Orange
+                    : System.Windows.Media.Brushes.Green;
+
+                LProcessMessage.Text = progressState.Message;
+            }
 
             // procenta => omezeni proti preteceni
             if (e.ProgressPercentage > PBar.Maximum)
@@ -300,14 +341,34 @@ namespace ExifToFileName
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         // stop tlacitko
         //
-        private string UserMsg(string FileName, int FilesCount, int PicCount, int NoExifCount, DateTime StartTime)
+        private string UserMsg(string FileName, int FilesCount, int PicCount, int NoExifCount, DateTime StartTime, int ProgressPercentage)
         {
-            // cas od zacatku
-            TimeSpan ts = DateTime.Now - StartTime;
-            // odhad casu do konce
-            TimeSpan ts2 = new TimeSpan(ts.Ticks / PicCount * FilesCount);
+            TimeSpan elapsed = DateTime.Now - StartTime;
+            TimeSpan remaining;
+            if (PicCount > 0)
+            {
+                long remainingTicks = elapsed.Ticks / PicCount * Math.Max(0, FilesCount - PicCount);
+                remaining = TimeSpan.FromTicks(remainingTicks);
+            }
+            else
+            {
+                remaining = TimeSpan.Zero;
+            }
 
-            return string.Format("[{0}/{1}]  Time:{3}  Remaining:{4}   {2}", PicCount, FilesCount, Path.GetFileName(FileName), TimeSpanToStr(ts), TimeSpanToStr(ts2));
+            return string.Format("[{0}/{1}] ({5}%)  Time:{3}  Remaining:{4}   {2}", PicCount, FilesCount, Path.GetFileName(FileName), TimeSpanToStr(elapsed), TimeSpanToStr(remaining), ProgressPercentage);
+        }
+
+
+        private static int CalculatePhaseProgress(int completedCount, int totalCount)
+        {
+            if (totalCount <= 0)
+            {
+                return 100;
+            }
+
+            double progress = (double)completedCount / totalCount * 100;
+            int result = (int)Math.Round(progress, MidpointRounding.AwayFromZero);
+            return Math.Max(0, Math.Min(100, result));
         }
 
 
@@ -343,6 +404,15 @@ namespace ExifToFileName
 
             // kvuli duplicitam
             FileProp fp = new FileProp(SourceFileName);
+            try
+            {
+                fp.FileSize = new FileInfo(SourceFileName).Length;
+                fp.DupCount = FileIsDuplicate(fp);
+            }
+            catch (Exception ex)
+            {
+                AddErrorLog(ref ErrorLog, SourceFileName, ex);
+            }
 
             DateTime? exifDate = null;
             string exifEquip;
@@ -372,11 +442,10 @@ namespace ExifToFileName
             string Extension = Path.GetExtension(SourceFileName);
             // stara cesta bez filename
             string OldPath = Path.GetDirectoryName(SourceFileName);
-            // source root ze slashem
-            string SourceRootEx = AddSlash(SourceRoot);
 
             // novy adresar
-            // nebrat v uvahu sub adresare a fotky sypat jen do day-adresare rovnou pod root ?
+            // nebrat v uvahu sub-adresare a fotky sypat jen do day-adresare rovnou pod root ?
+            string RelativePath = "";
             string NewPath;
             if (IgnoreSubfolder)
             {
@@ -384,14 +453,34 @@ namespace ExifToFileName
             }
             else
             {
-                // relativni kus cety
-                string RelativePath = OldPath.Remove(0, SourceRootEx.Length - 1);
-                NewPath = AddSlash(AddSlash(DestRoot) + KillFirstSlash(RelativePath));
+                RelativePath = Path.GetRelativePath(Path.GetFullPath(SourceRoot), Path.GetFullPath(OldPath));
+                if (RelativePath == ".")
+                {
+                    RelativePath = "";
+                }
+
+                NewPath = AddSlash(DestRoot);
+                if (!string.IsNullOrWhiteSpace(RelativePath))
+                {
+                    NewPath = AddSlash(NewPath + RelativePath);
+                }
             }
 
-            // tvorit sub-adresare dle jednotlivych dni ??
-            if (CBCreateDaySubDirectoryChecked)
+            bool copyToDuplicateFolder = fp.DupCount > 0
+                                       && MoveDuplicate
+                                       && !string.IsNullOrWhiteSpace(DupFolder);
+
+            if (copyToDuplicateFolder)
             {
+                string duplicateFolder = DupFolder.Trim().Trim('\\', '/');
+                if (!string.IsNullOrWhiteSpace(duplicateFolder))
+                {
+                    NewPath = AddSlash(NewPath + duplicateFolder);
+                }
+            }
+            else if (CBCreateDaySubDirectoryChecked)
+            {
+                // tvorit sub-adresare dle jednotlivych dni ??
                 string DaySubDir = MakeDaySubDirName(exifDate.HasValue ? exifDate.Value : DateTime.MinValue, loadResult, DupFolder, fp.DupCount);
                 NewPath = AddSlash(NewPath + DaySubDir);
             }
@@ -607,21 +696,6 @@ namespace ExifToFileName
             return Result;
         }
 
-        private string KillFirstSlash(string s)
-        {
-            string Result = s;
-            if (Result.Length > 0)
-            {
-                if (Result[0] == '\\')
-                {
-                    Result = Result.Remove(0, 1);
-                }
-            }
-            return Result;
-        }
-
-
-
         private void CopyFile(string SourceFileName, string NewFileName, string NewPath, bool MoveMode)
         {
             if (File.Exists(NewFileName))
@@ -636,9 +710,54 @@ namespace ExifToFileName
             }
 
             if (MoveMode)
+            {
                 File.Move(SourceFileName, NewFileName);
+                RemoveEmptySourceDirectories(Path.GetDirectoryName(SourceFileName), LinkParams.SourceRoot);
+            }
             else
+            {
                 File.Copy(SourceFileName, NewFileName, true);
+            }
+        }
+
+
+        private void RemoveEmptySourceDirectories(string directory, string sourceRoot)
+        {
+            if (string.IsNullOrWhiteSpace(directory))
+            {
+                return;
+            }
+
+            string fullSourceRoot = Path.GetFullPath(sourceRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string fullDirectory = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+
+            if (!fullDirectory.StartsWith(fullSourceRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                || fullDirectory.Equals(fullSourceRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            try
+            {
+                while (!string.IsNullOrWhiteSpace(fullDirectory)
+                    && fullDirectory.StartsWith(fullSourceRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                    && fullDirectory != fullSourceRoot)
+                {
+                    if (System.IO.Directory.EnumerateFileSystemEntries(fullDirectory).Any())
+                    {
+                        break;
+                    }
+
+                    System.IO.Directory.Delete(fullDirectory);
+                    fullDirectory = Path.GetDirectoryName(fullDirectory)?.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                }
+            }
+            catch (IOException)
+            {
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
         }
 
 
@@ -658,32 +777,66 @@ namespace ExifToFileName
 
         private int FileIsDuplicate(FileProp fp)
         {
-            //  nejake stejne dlouhe soubory ?
-            int SameSizeCount = CRCList.Count(n => n.FileSize == fp.FileSize);
+            fp.CRC = Vt.Adler32.FileChecksum(fp.OrigFileName);
+            int duplicateCount = 0;
 
-            if (SameSizeCount <= 0)
-                return 0; // zadny stejne dlouhy souboru - nemusim tedy pocitat CRC
-            else
+            if (LinkParams.ArchiveCrcs != null)
             {
-                // nejdriv spocitat CRC aktualniho souboru
-                fp.CRC = Vt.Adler32.FileChecksum(fp.OrigFileName);
-
-                // tak bohuzel nejake stejne velke soubory :-/ musim tedu u nich spocitat CRC :-/
-                for (int i = 0; i < CRCList.Count; i++)
+                foreach (var archiveFile in LinkParams.ArchiveCrcs)
                 {
-                    if (CRCList[i].FileSize == fp.FileSize)
+                    if (archiveFile.Value != fp.CRC)
                     {
-                        // jeste neni CRC spoctena ? - asi bych to nemusel pocitat u vsech ... ale nebudu to dale komplikovat :-)
-                        if (CRCList[i].CRC <= 0)
+                        continue;
+                    }
+
+                    try
+                    {
+                        if (System.IO.File.Exists(archiveFile.Key)
+                            && new FileInfo(archiveFile.Key).Length == fp.FileSize)
                         {
-                            CRCList[i].CRC = Vt.Adler32.FileChecksum(CRCList[i].NewFileName);
+                            duplicateCount++;
                         }
+                    }
+                    catch (IOException)
+                    {
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                    }
+                }
+            }
+
+            foreach (FileProp processedFile in CRCList)
+            {
+                if (processedFile.FileSize != fp.FileSize)
+                {
+                    continue;
+                }
+
+                if (processedFile.CRC <= 0)
+                {
+                    try
+                    {
+                        if (System.IO.File.Exists(processedFile.NewFileName))
+                        {
+                            processedFile.CRC = Vt.Adler32.FileChecksum(processedFile.NewFileName);
+                        }
+                    }
+                    catch (IOException)
+                    {
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
                     }
                 }
 
-                //  pres linq ;-) teda zjistim, zda tu jsou nejake stejne CRC
-                return CRCList.Count(n => n.CRC == fp.CRC);
+                if (processedFile.CRC == fp.CRC)
+                {
+                    duplicateCount++;
+                }
             }
+
+            return duplicateCount;
         }
 
 

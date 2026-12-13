@@ -1,7 +1,7 @@
 <Window x:Class="ExifToFileName.FrmBGProcess"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Process ..."
+        Title="{Binding ProcessTitle, RelativeSource={RelativeSource Self}}"
         Width="630"
         Height="120"
         ResizeMode="NoResize"

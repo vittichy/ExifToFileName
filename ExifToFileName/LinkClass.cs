@@ -1,4 +1,6 @@
-﻿namespace ExifToFileName
+﻿using System.Collections.Generic;
+
+namespace ExifToFileName
 {
     /// <summary>
     /// Spojovaci trida pro zaslani parametru z jednoho formu do druheho
@@ -17,6 +19,7 @@
         public bool MoveMode;
         public bool MoveDuplicates;
         public string ArchiveRoot;
+        public Dictionary<string, long> ArchiveCrcs;
 
         public LinkClass(
                         string SourceRoot,
@@ -44,6 +47,7 @@
             this.MoveMode = MoveMode;
             this.MoveDuplicates = MoveDuplicates;
             this.ArchiveRoot = ArchiveRoot;
+            this.ArchiveCrcs = new Dictionary<string, long>(System.StringComparer.OrdinalIgnoreCase);
         }
     }
 }
