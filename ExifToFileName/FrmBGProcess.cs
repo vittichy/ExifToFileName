@@ -277,8 +277,10 @@ namespace ExifToFileName
                 }
                 loadResult = true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                NewFileName = Path.GetFileName(SourceFileName);
+                AddErrorLog(ref ErrorLog, SourceFileName, ex);
             }
 
             // koncovka (obsahuje i tecku !)
