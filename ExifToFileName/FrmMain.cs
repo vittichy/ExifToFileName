@@ -133,7 +133,8 @@ namespace ExifToFileName
 				MoveDuplicatesCheckBox.IsChecked == true,
 				CreateDaySubDirectoryCheckBox.IsChecked == true,
 				ShowErrorLogCheckBox.IsChecked == true,
-				IgnoreSubfolderCheckBox.IsChecked == true);
+				IgnoreSubfolderCheckBox.IsChecked == true,
+				ArchivePathTextBox.Text.Trim());
 		}
 
 		private string GetXmlCfgFileName()

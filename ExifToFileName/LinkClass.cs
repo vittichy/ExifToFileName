@@ -16,6 +16,7 @@
         public string DupFolder;
         public bool MoveMode;
         public bool MoveDuplicates;
+        public string ArchiveRoot;
 
         public LinkClass(
                         string SourceRoot,
@@ -28,7 +29,8 @@
                         bool MoveDuplicates,
                         bool CreateDayDirectory,
                         bool ShowErrorLog,
-                        bool IgnoreSubfolder)
+                        bool IgnoreSubfolder,
+                        string ArchiveRoot)
         {
             this.SourceRoot = SourceRoot;
             this.DestinationRoot = DestinationRoot;
@@ -41,6 +43,7 @@
             this.DupFolder = DupFolder;
             this.MoveMode = MoveMode;
             this.MoveDuplicates = MoveDuplicates;
+            this.ArchiveRoot = ArchiveRoot;
         }
     }
 }

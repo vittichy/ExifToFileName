@@ -27,6 +27,11 @@ namespace ExifToFileName
         /// </summary>
         List<FileProp> CRCList = new List<FileProp>();
 
+        /// <summary>
+        /// Seznam CRC souboru v archivu - kvuli duplicitam
+        /// </summary>
+        private Dictionary<string, long> ArchiveCrcs = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         public FrmBGProcess()
         {
@@ -83,8 +88,14 @@ namespace ExifToFileName
             // DoWork event handler to a specific instance of BackgroundWorker. Instead, you should access 
             // your BackgroundWorker by casting the sender parameter in your DoWork event handler.
 
-            // nacteni seznamu souboru
-            AWorker.ReportProgress(0, "Searching for files...");
+			ArchiveCrcs = CalculateArchiveCrcs(AWorker, e);
+			if (e.Cancel)
+			{
+				return;
+			}
+
+			// nacteni seznamu souboru
+			AWorker.ReportProgress(50, "Searching for source files...");
 
 			// seznam adresaru, koncicich mezerami ... ty .net neumi zpracovat :-/ otrimuje je a pak hlasi, ze neexistuji :-)
 			var ErrorPaths = new List<string>();
@@ -109,7 +120,7 @@ namespace ExifToFileName
             foreach (string FileName in Files)
             {
                 // prubeh procesu do pgbaru + labelu => reportuju v %
-                int Ratio = (++i * 100) / Files.Count;
+                int Ratio = 50 + ((++i * 50) / Files.Count);
                 AWorker.ReportProgress(Ratio, UserMsg(FileName, Files.Count, PicCount + 1, NoExifCount, StartTime));
 
                 // TODO check known filetype (JPEG, HEIC???...)
@@ -136,6 +147,76 @@ namespace ExifToFileName
                     break;
                 }
             }
+
+            if (Files.Count == 0)
+            {
+                AWorker.ReportProgress(100, "No source files found.");
+            }
+        }
+
+
+        private Dictionary<string, long> CalculateArchiveCrcs(BackgroundWorker worker, DoWorkEventArgs e)
+        {
+            var archiveCrcs = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+            string archiveRoot = LinkParams.ArchiveRoot;
+
+            if (string.IsNullOrWhiteSpace(archiveRoot) || !System.IO.Directory.Exists(archiveRoot))
+            {
+                throw new DirectoryNotFoundException("Archive folder does not exist: " + archiveRoot);
+            }
+
+            worker.ReportProgress(0, "Scanning archive files for CRC...");
+
+            var errorPaths = new List<string>();
+            List<string> files;
+            try
+            {
+                files = VtIO.GetAllFilesEx(archiveRoot, "*.*", ref errorPaths);
+            }
+            catch (Exception ex)
+            {
+                throw new IOException("Unable to scan archive folder: " + archiveRoot, ex);
+            }
+
+            foreach (string errorPath in errorPaths)
+            {
+                AddErrorLog(ref ErrorLog, errorPath, new IOException("Archive path could not be accessed."));
+            }
+
+            for (int i = 0; i < files.Count; i++)
+            {
+                if (worker.CancellationPending)
+                {
+                    e.Cancel = true;
+                    return archiveCrcs;
+                }
+
+                string fileName = files[i];
+                string fullPath = Path.GetFullPath(fileName);
+                try
+                {
+                    archiveCrcs[fullPath] = Vt.Adler32.FileChecksum(fullPath);
+                }
+                catch (Exception ex)
+                {
+                    AddErrorLog(ref ErrorLog, fileName, ex);
+                }
+
+                int ratio = ((i + 1) * 50) / files.Count;
+                string relativeFileName = Path.GetRelativePath(Path.GetFullPath(archiveRoot), fullPath);
+                worker.ReportProgress(ratio, "Calculating archive CRC (" + (i + 1) + "/" + files.Count + "): " + relativeFileName);
+            }
+
+            if (files.Count == 0)
+            {
+                worker.ReportProgress(50, "Archive contains no files.");
+            }
+            else
+            {
+                worker.ReportProgress(50, "Archive CRC complete: " + archiveCrcs.Count + " file(s).");
+            }
+
+            return archiveCrcs;
         }
 
         private void CheckPaths(string sourceRoot, string destinationRoot)
@@ -148,6 +229,10 @@ namespace ExifToFileName
         //
         private void BGWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
+            PBar.Foreground = e.ProgressPercentage < 50
+                ? System.Windows.Media.Brushes.Orange
+                : System.Windows.Media.Brushes.Green;
+
             // procenta => omezeni proti preteceni
             if (e.ProgressPercentage > PBar.Maximum)
                 PBar.Value = PBar.Maximum;
