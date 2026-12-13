@@ -1,9 +1,10 @@
-﻿//using System.Linq;
-using System.Windows.Forms;
+﻿using System;
+using System.Windows;
+using System.Windows.Input;
 
 namespace ExifToFileName
 {
-    public partial class FrmErrorLog : Form
+    public partial class FrmErrorLog : Window
     {
         public FrmErrorLog()
         {
@@ -11,20 +12,23 @@ namespace ExifToFileName
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
-        public DialogResult ShowDialog(IWin32Window owner, string ErrorLogText)
+        public void ShowDialog(Window owner, string errorLogText)
         {
-            TBLog.Text = ErrorLogText;
-            TBLog.Select(0, 0); // jinak je nove pridany text vyselectovany ?
-
-            return base.ShowDialog(owner);
+            Owner = owner;
+            TBLog.Text = errorLogText;
+            TBLog.CaretIndex = 0;
+            TBLog.ScrollToHome();
+            ShowDialog();
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         // esc => konec formu
         private void FrmErrorLog_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Escape)
+            if (e.Key == Key.Escape)
+            {
                 Close();
+            }
         }
     }
 }

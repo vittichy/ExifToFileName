@@ -1,0 +1,111 @@
+<Window x:Class="ExifToFileName.FrmMain"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Exif to filename"
+        Width="880"
+        Height="360"
+        MinWidth="760"
+        MinHeight="320"
+        WindowStartupLocation="CenterScreen"
+        Closed="FrmMain_Closed">
+    <DockPanel Margin="12">
+        <TabControl DockPanel.Dock="Top">
+            <TabItem Header="Paths">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="230" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,12,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="36" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="145" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="38" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="Source" />
+                        <TextBox x:Name="SourcePathTextBox" Grid.Row="0" Grid.Column="1" Height="25" VerticalAlignment="Center" TextChanged="PathTextBox_TextChanged" />
+                        <Button Grid.Row="0" Grid.Column="2" Height="25" Margin="4,0,0,0" Content="..." Click="SelectSourceFolder_Click" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Destination" />
+                        <TextBox x:Name="DestinationPathTextBox" Grid.Row="1" Grid.Column="1" Height="25" VerticalAlignment="Center" TextChanged="PathTextBox_TextChanged" />
+                        <Button Grid.Row="1" Grid.Column="2" Height="25" Margin="4,0,0,0" Content="..." Click="SelectDestinationFolder_Click" />
+
+                        <CheckBox x:Name="MoveModeCheckBox" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Content="Move mode" />
+                        <CheckBox x:Name="MoveDuplicatesCheckBox" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Content="Copy\Move duplicates" Checked="MoveDuplicatesCheckBox_Changed" Unchecked="MoveDuplicatesCheckBox_Changed" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Duplicates subfolder" />
+                        <TextBox x:Name="DuplicateSubfolderTextBox" Grid.Row="3" Grid.Column="1" Height="25" VerticalAlignment="Center" Text="_duplicates" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Filename forepart" />
+                        <TextBox x:Name="ForepartTextBox" Grid.Row="4" Grid.Column="1" Height="25" VerticalAlignment="Center" Text="Forepart" />
+                    </Grid>
+
+                    <Button x:Name="GoButton" Grid.Column="1" Height="110" VerticalAlignment="Top" Margin="0,36,0,0" FontWeight="Bold" FontSize="16" Content="Go" IsEnabled="False" Click="GoButton_Click" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Advanced">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="160" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="110" />
+                            <RowDefinition Height="74" />
+                        </Grid.RowDefinitions>
+
+                        <GroupBox Grid.Row="0" Header="Exif filename" Padding="8">
+                            <StackPanel>
+                                <TextBox x:Name="ExifFilenameTextBox" AllowDrop="True" Height="25" Text="%forepart%_%year%%month%%day%_%hour%%minute%%second%" TextChanged="PathTextBox_TextChanged" DragOver="FilenameTextBox_DragOver" Drop="FilenameTextBox_Drop" />
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <CheckBox x:Name="CreateDaySubDirectoryCheckBox" Margin="0,0,24,0" IsChecked="True" Content="Create DAY subdirectory" />
+                                    <CheckBox x:Name="IgnoreSubfolderCheckBox" Content="Ignore original sub-folders" />
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Grid.Row="1" Header="No exif filename" Padding="8">
+                            <TextBox x:Name="NoExifFilenameTextBox" AllowDrop="True" Height="25" Text="NoExifInfo_%noexifnumber%_%number%" TextChanged="PathTextBox_TextChanged" DragOver="FilenameTextBox_DragOver" Drop="FilenameTextBox_Drop" />
+                        </GroupBox>
+                    </Grid>
+
+                    <GroupBox Grid.Column="1" Header="Variables" Margin="8,0,0,0">
+                        <ListBox x:Name="VariablesListBox" PreviewMouseMove="VariablesListBox_PreviewMouseMove">
+                            <ListBoxItem Content="%forepart%" />
+                            <ListBoxItem Content="%year%" />
+                            <ListBoxItem Content="%month%" />
+                            <ListBoxItem Content="%day%" />
+                            <ListBoxItem Content="%hour%" />
+                            <ListBoxItem Content="%minute%" />
+                            <ListBoxItem Content="%second%" />
+                            <ListBoxItem Content="%number%" />
+                            <ListBoxItem Content="%noexifnumber%" />
+                            <ListBoxItem Content="%dayname%" />
+                            <ListBoxItem Content="%daynameshort%" />
+                            <ListBoxItem Content="%equip1%" />
+                            <ListBoxItem Content="%equipfull%" />
+                        </ListBox>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Error log">
+                <GroupBox Header="Logging" Width="280" Height="180" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8">
+                    <CheckBox x:Name="ShowErrorLogCheckBox" Margin="8" IsChecked="True" Content="Show error log" />
+                </GroupBox>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

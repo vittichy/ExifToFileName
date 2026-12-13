@@ -6,21 +6,22 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Windows.Forms;
+using System.Windows;
 using Vt.Common;
 
 
 namespace ExifToFileName
 {
-    public partial class FrmBGProcess : Form
+    public partial class FrmBGProcess : Window
     {
+        private readonly BackgroundWorker _worker;
         private LinkClass LinkParams;
-        
+
         /// <summary>
         /// Seznam chyb pri nacitani JPEGu
         /// </summary>
         private string ErrorLog = "";
-        
+
         /// <summary>
         /// Vyhledavani duplicit
         /// </summary>
@@ -30,26 +31,35 @@ namespace ExifToFileName
         public FrmBGProcess()
         {
             InitializeComponent();
-            // na startu prazdny text
             LProcessMessage.Text = "";
+
+            _worker = new BackgroundWorker
+            {
+                WorkerReportsProgress = true,
+                WorkerSupportsCancellation = true
+            };
+            _worker.DoWork += BGWorker_DoWork;
+            _worker.ProgressChanged += BGWorker_ProgressChanged;
+            _worker.RunWorkerCompleted += BGWorker_RunWorkerCompleted;
         }
 
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         //
-        public DialogResult ShowDialog(IWin32Window owner, LinkClass LinkParams)
+        public void ShowDialog(Window owner, LinkClass linkParams)
         {
-            this.LinkParams = LinkParams;
-            return base.ShowDialog(owner);
+            LinkParams = linkParams;
+            Owner = owner;
+            ShowDialog();
         }
 
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         // zobrazeni formu = start procesu
         //
-        private void FrmBGProcess_Shown(object sender, EventArgs e)
+        private void FrmBGProcess_Loaded(object sender, RoutedEventArgs e)
         {
-            BGWorker.RunWorkerAsync();
+            _worker.RunWorkerAsync();
         }
 
 
@@ -159,14 +169,14 @@ namespace ExifToFileName
         private void BGWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             if (e.Cancelled) {
-                MessageBox.Show(this, "The task has been cancelled.", "Status", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-            }  
-            else if (e.Error != null)  
+                MessageBox.Show(this, "The task has been cancelled.", "Status", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+            }
+            else if (e.Error != null)
             {
-                MessageBox.Show(this, "Details: " + Environment.NewLine + (e.Error as Exception).Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);  
-            }  
-            else 
-            {  
+                MessageBox.Show(this, "Details: " + Environment.NewLine + e.Error.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
                 // zobrazit okno s chybama ?
                 if ((LinkParams.ShowErrorLog) && (!string.IsNullOrEmpty(this.ErrorLog)))
                 {
@@ -186,7 +196,7 @@ namespace ExifToFileName
                     // nejake chyby
                     Msg = "Ok, but some JPEG errors occurred while processing task.";
                 }
-                MessageBox.Show(this, Msg, "Status", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, Msg, "Status", MessageBoxButton.OK, MessageBoxImage.Information);
             }
 
             this.Close();
@@ -196,10 +206,10 @@ namespace ExifToFileName
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         // stop tlacitko
         //
-        private void BStop_Click(object sender, EventArgs e)
+        private void BStop_Click(object sender, RoutedEventArgs e)
         {
-            BGWorker.CancelAsync();
-            BStop.Enabled = false;
+            _worker.CancelAsync();
+            BStop.IsEnabled = false;
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////

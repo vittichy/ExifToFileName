@@ -76,7 +76,6 @@ using System.Text;
 
 using System.Xml;
 using System.Collections;
-using System.Windows.Forms;
 
 
 namespace Vt.XmlConfig
@@ -308,75 +307,6 @@ namespace Vt.XmlConfig
             }
         }
 
-
-        //
-        // ListBox
-        //
-        public bool SetListBox(string Key, ref ListBox LBox)
-        {
-            if (ConfigNode != null)
-            {
-                ArrayList AList = new ArrayList();
-                foreach (string Item in LBox.Items)
-                    AList.Add(Item);
-                SetStrings(Key, AList);
-            }
-            return false;
-        }
-
-        public void GetListBox(string Key, ref ListBox LBox)
-        {
-            LBox.Items.Clear();
-            XmlNode XNode = FindNode(Key);
-            if (XNode != null)
-            {
-                for (int i = 0; i < XNode.Attributes.Count; i++)
-                {
-                    XmlAttribute XAtt = XNode.Attributes[i];
-                    if (XAtt != null)
-                    {
-                        string s = XAtt.Value;
-                        LBox.Items.Add(s);
-                    }
-                }
-            }
-        }
-
-
-        //
-        // CheckBox
-        //
-        public void SetCheckBox(ref CheckBox CBox)
-        {
-            SetBool(CBox.Name, CBox.Checked);
-        }
-
-        public void GetCheckBox(ref CheckBox CBox)
-        {
-            CBox.Checked = GetBool(CBox.Name, CBox.Checked);
-        }
-        public void GetCheckBox(ref CheckBox CBox, bool DefaultValue)
-        {
-            CBox.Checked = GetBool(CBox.Name, DefaultValue);
-        }
-
-        //
-        // NumericUpDown
-        //
-        public void SetNumericUpDown(ref NumericUpDown NUpDown)
-        {
-            SetDecimal(NUpDown.Name, NUpDown.Value);
-        }
-        public void GetNumericUpDown(ref NumericUpDown NUpDown)
-        {
-            NUpDown.Value = GetDecimal(NUpDown.Name, NUpDown.Value);
-        }
-        public void GetNumericUpDown(ref NumericUpDown NUpDown, decimal DefaultValue)
-        {
-            NUpDown.Value = GetDecimal(NUpDown.Name, DefaultValue);
-        }
-        
-        
 
         //
         // prevody

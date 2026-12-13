@@ -35,226 +35,196 @@
  */
 
 using System;
+using System.IO;
 using System.Reflection;
-using System.Windows.Forms;
-using Vt.JpegExifConstants;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using Microsoft.Win32;
 using Vt.XmlConfig;
-using static System.Net.Mime.MediaTypeNames;
-using XmpCore.Options;
 
 namespace ExifToFileName
 {
-    // Lookup "Table" with States for the Combobox
-    public struct ExifDateTag
-    {
-        private PropertyTagId PTagId;
-        private bool UseTag;
-
-        public ExifDateTag(PropertyTagId PTagId, bool UseTag)
-        {
-            this.PTagId = PTagId;
-            this.UseTag = UseTag;
-        }
-        public override string ToString()
-        {
-            return TagName;
-        }
-        public string TagNo { get { return PTagId.ToString(); } }
-        public string TagName { get { return PTagId.ToString(); } }
-        public bool Use { get { return UseTag; } }
-    }
-
-
-
-    public partial class FrmMain : Form
-    {
-        private ExifDateTag[] ExifDateTags = new ExifDateTag[] 
+	public partial class FrmMain : Window
+	{
+		public FrmMain()
 		{
-            new ExifDateTag(PropertyTagId.DateTimeOriginal, true),
-            new ExifDateTag(PropertyTagId.DateTimeDigitized, true),
-            new ExifDateTag(PropertyTagId.DateTime, true),
-        };
-
-
-        public FrmMain()
-        {
-            InitializeComponent();
-            Text = $"{Assembly.GetExecutingAssembly().GetName().Name} {Assembly.GetExecutingAssembly().GetName().Version}";
-            ReadXmlConfig();
-            EnableActions();
-        }
-
-
-        private void EnableActions()
-        {
-            // TODO folder exists?
-
-            BGo.Enabled = (SPDestination.SelectedFolder.Trim() != "") &
-                          (SPSource.SelectedFolder.Trim() != "") &
-                          (TBNoExifFilename.Text.Trim() != "") &
-                          (TBExifFilename.Text.Trim() != "");
-        }
-
-        private void SPSource_OnSelectedFolderChange(object sender, EventArgs e)
-        {
-            EnableActions();
-        }
-
-        private void SPDestination_OnSelectedFolderChange(object sender, EventArgs e)
-        {
-            EnableActions();
-        }
-
-        // zmena na CheckedListBoxu - jinymi eventy to nezjistim !
-        private void ChLBExtensions_KeyUp(object sender, KeyEventArgs e)
-        {
-            EnableActions();
-        }
-        private void ChLBExtensions_MouseUp(object sender, MouseEventArgs e)
-        {
-            EnableActions();
-        }
-        
-        
-        
-        private void BGo_Click(object sender, EventArgs e)
-        {
-            // objekt pro prenost parametru do druheho formulare
-            LinkClass LinkParams = CreateLink();
-
-            // spusteni procesu ve vlaknu background workera
-            FrmBGProcess BGProcess = new FrmBGProcess();
-            DialogResult DResult = BGProcess.ShowDialog(this, LinkParams);
-        }
-
-
-
-        // objekt pro prenos parametru do druheho formulare
-        private LinkClass CreateLink()
-        {
-            return new LinkClass(
-                            SPSource.SelectedFolder,
-                            SPDestination.SelectedFolder,
-                            TBForepart.Text,
-                            TBExifFilename.Text,
-                            TBNoExifFilename.Text,
-                            TBDupSubFolder.Text.Trim(),
-                            CBMoveMode.Checked,
-                            CBMoveDuplicates.Checked,
-                            CBCreateDaySubDirectory.Checked, 
-                            CBShowErrorLog.Checked,
-                            CBIgnoreSubfolder.Checked);
-        }
-
-
-
-        private string GetXmlCfgFileName()
-        {
-            return AppDomain.CurrentDomain.FriendlyName + ".cfg.xml";
-        }
-
-
-
-        private void ReadXmlConfig()
-        {
-            XmlConfig XCfg = new XmlConfig();
-            XCfg.Load(GetXmlCfgFileName());
-            SPSource.SelectedFolder = XCfg.GetString("SourcePath", SPSource.SelectedFolder);
-            SPDestination.SelectedFolder = XCfg.GetString("DestinationPath", SPDestination.SelectedFolder);
-            TBForepart.Text = XCfg.GetString("Forepart", TBForepart.Text);
-            TBExifFilename.Text = XCfg.GetString("ExifFilename", TBExifFilename.Text);
-            TBNoExifFilename.Text = XCfg.GetString("NoExifFilename", TBNoExifFilename.Text);
-            CBCreateDaySubDirectory.Checked = XCfg.GetBool("CreateDaySubDirectory", true);
-			CBIgnoreSubfolder.Checked = XCfg.GetBool("IgnoreSubfolder", true);
-            // [vt] 01-2010
-            CBShowErrorLog.Checked = XCfg.GetBool("CBShowErrorLog", true);
-            // 07-2011
-            TBDupSubFolder.Text = XCfg.GetString("DupSubFolder", TBDupSubFolder.Text);
-            CBMoveMode.Checked = XCfg.GetBool("MoveMode", CBMoveMode.Checked);
-            CBMoveDuplicates.Checked = XCfg.GetBool("MoveDuplicates", CBMoveDuplicates.Checked);
-
-            // eventy po nahrani konfigurace
-            CBMoveDuplicates_CheckedChanged(null, null);
-        }
-       
-        private void SaveXmlConfig()
-        {
-            XmlConfig XCfg = new XmlConfig();
-            XCfg.Load(GetXmlCfgFileName());
-
-            XCfg.SetString("SourcePath", SPSource.SelectedFolder.Trim());
-            XCfg.SetString("DestinationPath", SPDestination.SelectedFolder.Trim());
-            XCfg.SetString("Forepart", TBForepart.Text.Trim());
-            XCfg.SetString("ExifFilename", TBExifFilename.Text.Trim());
-            XCfg.SetString("NoExifFilename", TBNoExifFilename.Text.Trim());
-            XCfg.SetBool("CreateDaySubDirectory", CBCreateDaySubDirectory.Checked);
-            // [vt] 01-2010
-            XCfg.SetBool("CBShowErrorLog", CBShowErrorLog.Checked);
-            XCfg.SetBool("IgnoreSubfolder", CBIgnoreSubfolder.Checked);
-            // 07-2011
-            XCfg.SetString("DupSubFolder", TBDupSubFolder.Text.Trim());
-            XCfg.SetBool("MoveMode", CBMoveMode.Checked);
-            XCfg.SetBool("MoveDuplicates", CBMoveDuplicates.Checked);
-
-            XCfg.Save(GetXmlCfgFileName());
-        }
-
-        private void FrmMain_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            SaveXmlConfig();
-        }
-
-
-        private void LBExifDates_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            EnableActions();
-        }
-
-        private void SwapItems(ref ListBox LBox, int a, int b)
-        {
-            string AItem = LBox.Items[a].ToString();
-            LBox.Items[a] = LBox.Items[b].ToString();
-            LBox.Items[b] = AItem;
-            LBox.SelectedIndex = a;
-        }
-
-        private void LBVariables_MouseDown(object sender, MouseEventArgs e)
-        {
-            int IndexOfItem = LBVariables.IndexFromPoint(e.X, e.Y);
-            if ((IndexOfItem >= 0) && (IndexOfItem < LBVariables.Items.Count))  
-            {
-                // Set allowed DragDropEffect to Copy selected 
-                // from DragDropEffects enumberation of None, Move, All etc.
-                LBVariables.DoDragDrop(LBVariables.Items[IndexOfItem], DragDropEffects.Copy);
-            }
-        }
-        private void TBExifFilename_DragDrop(object sender, DragEventArgs e)
-        {
-            if (e.Data.GetDataPresent(DataFormats.Text))
-                (sender as TextBox).Text += e.Data.GetData(DataFormats.Text);
-        }
-
-        private void TBExifFilename_DragEnter(object sender, DragEventArgs e)
-        {
-            // change the drag cursor to show valid data ready
-            if (e.Data.GetDataPresent(DataFormats.StringFormat) && (e.AllowedEffect == DragDropEffects.Copy))
-                e.Effect = DragDropEffects.Copy;
-        }
-
-        private void LBVariables_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void CBMoveDuplicates_CheckedChanged(object sender, EventArgs e)
-        {
-            TBDupSubFolder.Enabled = CBMoveDuplicates.Checked;
-        }
-
-		private void ChLBExtensions_SelectedIndexChanged(object sender, EventArgs e)
-		{
-
+			InitializeComponent();
+			Title = $"{Assembly.GetExecutingAssembly().GetName().Name} {Assembly.GetExecutingAssembly().GetName().Version}";
+			ReadXmlConfig();
+			EnableActions();
 		}
 
-    }
+		private void EnableActions()
+		{
+			GoButton.IsEnabled = !string.IsNullOrWhiteSpace(SourcePathTextBox.Text)
+							  && !string.IsNullOrWhiteSpace(DestinationPathTextBox.Text)
+							  && !string.IsNullOrWhiteSpace(NoExifFilenameTextBox.Text)
+							  && !string.IsNullOrWhiteSpace(ExifFilenameTextBox.Text);
+		}
+
+		private void PathTextBox_TextChanged(object sender, TextChangedEventArgs e)
+		{
+			EnableActions();
+		}
+
+		private void SelectSourceFolder_Click(object sender, RoutedEventArgs e)
+		{
+			SelectFolder(SourcePathTextBox, "Vyber zdrojovou slozku");
+		}
+
+		private void SelectDestinationFolder_Click(object sender, RoutedEventArgs e)
+		{
+			SelectFolder(DestinationPathTextBox, "Vyber cilovou slozku");
+		}
+
+		private void SelectFolder(TextBox target, string title)
+		{
+			var dialog = new OpenFolderDialog
+			{
+				Title = title,
+				Multiselect = false,
+				InitialDirectory = GetExistingDirectory(target.Text)
+			};
+
+			if (dialog.ShowDialog(this) == true)
+			{
+				target.Text = dialog.FolderName;
+			}
+		}
+
+		private static string GetExistingDirectory(string path)
+		{
+			if (!string.IsNullOrWhiteSpace(path) && Directory.Exists(path))
+			{
+				return path;
+			}
+
+			return Environment.GetFolderPath(Environment.SpecialFolder.MyComputer);
+		}
+
+		private void GoButton_Click(object sender, RoutedEventArgs e)
+		{
+			var processWindow = new FrmBGProcess();
+			processWindow.ShowDialog(this, CreateLink());
+		}
+
+		private LinkClass CreateLink()
+		{
+			return new LinkClass(
+				SourcePathTextBox.Text.Trim(),
+				DestinationPathTextBox.Text.Trim(),
+				ForepartTextBox.Text,
+				ExifFilenameTextBox.Text,
+				NoExifFilenameTextBox.Text,
+				DuplicateSubfolderTextBox.Text.Trim(),
+				MoveModeCheckBox.IsChecked == true,
+				MoveDuplicatesCheckBox.IsChecked == true,
+				CreateDaySubDirectoryCheckBox.IsChecked == true,
+				ShowErrorLogCheckBox.IsChecked == true,
+				IgnoreSubfolderCheckBox.IsChecked == true);
+		}
+
+		private string GetXmlCfgFileName()
+		{
+			return AppDomain.CurrentDomain.FriendlyName + ".cfg.xml";
+		}
+
+		private void ReadXmlConfig()
+		{
+			XmlConfig config = new XmlConfig();
+			config.Load(GetXmlCfgFileName());
+
+			SourcePathTextBox.Text = config.GetString("SourcePath", SourcePathTextBox.Text);
+			DestinationPathTextBox.Text = config.GetString("DestinationPath", DestinationPathTextBox.Text);
+			ForepartTextBox.Text = config.GetString("Forepart", ForepartTextBox.Text);
+			ExifFilenameTextBox.Text = config.GetString("ExifFilename", ExifFilenameTextBox.Text);
+			NoExifFilenameTextBox.Text = config.GetString("NoExifFilename", NoExifFilenameTextBox.Text);
+			CreateDaySubDirectoryCheckBox.IsChecked = config.GetBool("CreateDaySubDirectory", true);
+			IgnoreSubfolderCheckBox.IsChecked = config.GetBool("IgnoreSubfolder", true);
+			ShowErrorLogCheckBox.IsChecked = config.GetBool("CBShowErrorLog", true);
+			DuplicateSubfolderTextBox.Text = config.GetString("DupSubFolder", DuplicateSubfolderTextBox.Text);
+			MoveModeCheckBox.IsChecked = config.GetBool("MoveMode", MoveModeCheckBox.IsChecked == true);
+			MoveDuplicatesCheckBox.IsChecked = config.GetBool("MoveDuplicates", MoveDuplicatesCheckBox.IsChecked == true);
+
+			MoveDuplicatesCheckBox_Changed(this, new RoutedEventArgs());
+		}
+
+		private void SaveXmlConfig()
+		{
+			XmlConfig config = new XmlConfig();
+			config.Load(GetXmlCfgFileName());
+
+			config.SetString("SourcePath", SourcePathTextBox.Text.Trim());
+			config.SetString("DestinationPath", DestinationPathTextBox.Text.Trim());
+			config.SetString("Forepart", ForepartTextBox.Text.Trim());
+			config.SetString("ExifFilename", ExifFilenameTextBox.Text.Trim());
+			config.SetString("NoExifFilename", NoExifFilenameTextBox.Text.Trim());
+			config.SetBool("CreateDaySubDirectory", CreateDaySubDirectoryCheckBox.IsChecked == true);
+			config.SetBool("CBShowErrorLog", ShowErrorLogCheckBox.IsChecked == true);
+			config.SetBool("IgnoreSubfolder", IgnoreSubfolderCheckBox.IsChecked == true);
+			config.SetString("DupSubFolder", DuplicateSubfolderTextBox.Text.Trim());
+			config.SetBool("MoveMode", MoveModeCheckBox.IsChecked == true);
+			config.SetBool("MoveDuplicates", MoveDuplicatesCheckBox.IsChecked == true);
+
+			config.Save(GetXmlCfgFileName());
+		}
+
+		private void FrmMain_Closed(object sender, EventArgs e)
+		{
+			SaveXmlConfig();
+		}
+
+		private void MoveDuplicatesCheckBox_Changed(object sender, RoutedEventArgs e)
+		{
+			DuplicateSubfolderTextBox.IsEnabled = MoveDuplicatesCheckBox.IsChecked == true;
+		}
+
+		private void VariablesListBox_PreviewMouseMove(object sender, MouseEventArgs e)
+		{
+			if (e.LeftButton != MouseButtonState.Pressed || VariablesListBox.SelectedItem == null)
+			{
+				return;
+			}
+
+			string variable = VariablesListBox.SelectedItem is ListBoxItem item
+				? item.Content?.ToString()
+				: VariablesListBox.SelectedItem.ToString();
+
+			if (!string.IsNullOrWhiteSpace(variable))
+			{
+				DragDrop.DoDragDrop(VariablesListBox, variable, DragDropEffects.Copy);
+			}
+		}
+
+		private void FilenameTextBox_DragOver(object sender, DragEventArgs e)
+		{
+			if (e.Data.GetDataPresent(DataFormats.Text))
+			{
+				e.Effects = DragDropEffects.Copy;
+			}
+			else
+			{
+				e.Effects = DragDropEffects.None;
+			}
+
+			e.Handled = true;
+		}
+
+		private void FilenameTextBox_Drop(object sender, DragEventArgs e)
+		{
+			if (!e.Data.GetDataPresent(DataFormats.Text))
+			{
+				return;
+			}
+
+			if (sender is TextBox textBox)
+			{
+				textBox.Text += e.Data.GetData(DataFormats.Text)?.ToString() ?? string.Empty;
+				textBox.CaretIndex = textBox.Text.Length;
+			}
+
+			e.Handled = true;
+		}
+	}
 }
