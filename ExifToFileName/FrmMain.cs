@@ -167,6 +167,9 @@ namespace ExifToFileName
 			XmlConfig config = new XmlConfig();
 			config.Load(GetXmlCfgFileName());
 
+			var crcFileNode = config.FindNode("CRCFile");
+			crcFileNode?.ParentNode?.RemoveChild(crcFileNode);
+
 			config.SetString("SourcePath", SourcePathTextBox.Text.Trim());
 			config.SetString("DestinationPath", DestinationPathTextBox.Text.Trim());
 			config.SetString("ArchivePath", ArchivePathTextBox.Text.Trim());
