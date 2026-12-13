@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Windows;
 using Vt.Common;
 
@@ -16,6 +17,7 @@ namespace ExifToFileName
     {
         private const string DefaultProcessTitle = "Process ...";
         private const string ArchiveCrcTitle = "Calculating archive CRC";
+        private const string ProcessLogFileName = "ExifToFileName.log.txt";
 
         public static readonly DependencyProperty ProcessTitleProperty = DependencyProperty.Register(
             nameof(ProcessTitle),
@@ -515,6 +517,7 @@ namespace ExifToFileName
             if (MoveDuplicate || (fp.DupCount <= 0)) // kopirovat i duplikovane soubory ?? 
             {
                 CopyFile(SourceFileName, NewFileName, NewPath, MoveMode);
+                AppendProcessLog(DestRoot, SourceFileName, NewFileName, ref ErrorLog);
             }
             PicCount++;
 			if (!exifDate.HasValue)
@@ -736,6 +739,29 @@ namespace ExifToFileName
             else
             {
                 File.Copy(SourceFileName, NewFileName, true);
+            }
+        }
+
+
+        private void AppendProcessLog(string destinationRoot, string sourceFileName, string destinationFileName, ref string errorLog)
+        {
+            string logFileName = "";
+            try
+            {
+                string fullDestinationRoot = Path.GetFullPath(destinationRoot);
+                string fullSourceFileName = Path.GetFullPath(sourceFileName);
+                string fullDestinationFileName = Path.GetFullPath(destinationFileName);
+
+                System.IO.Directory.CreateDirectory(fullDestinationRoot);
+                logFileName = Path.Combine(fullDestinationRoot, ProcessLogFileName);
+
+                string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                string line = string.Format(CultureInfo.InvariantCulture, "{0} {1} => {2}", timestamp, fullSourceFileName, fullDestinationFileName);
+                File.AppendAllText(logFileName, line + Environment.NewLine, new UTF8Encoding(false));
+            }
+            catch (Exception ex)
+            {
+                AddErrorLog(ref errorLog, string.IsNullOrEmpty(logFileName) ? destinationRoot : logFileName, ex);
             }
         }
 
