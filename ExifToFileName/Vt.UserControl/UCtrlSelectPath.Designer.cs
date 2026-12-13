@@ -35,7 +35,8 @@ namespace ExifToFileName
             // 
             // BSelectPath
             // 
-            this.BSelectPath.Dock = System.Windows.Forms.DockStyle.Right;
+            this.BSelectPath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Right)));
             this.BSelectPath.Location = new System.Drawing.Point(285, 0);
             this.BSelectPath.Name = "BSelectPath";
             this.BSelectPath.Size = new System.Drawing.Size(24, 20);
@@ -46,8 +47,9 @@ namespace ExifToFileName
             // 
             // TBSelectedName
             // 
-            this.TBSelectedName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-                        | System.Windows.Forms.AnchorStyles.Left)));
+            this.TBSelectedName.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
             this.TBSelectedName.Location = new System.Drawing.Point(71, 0);
             this.TBSelectedName.Name = "TBSelectedName";
             this.TBSelectedName.Size = new System.Drawing.Size(214, 20);

@@ -88,7 +88,14 @@ namespace ExifToFileName
         // nova sirka TextBoxu
         private void ResizeTextBox()
         {
-            TBSelectedName.Width = Width - LDescription.Width - BSelectPath.Width - TBSelectedName.Margin.Left - TBSelectedName.Margin.Right;
+            int left = LDescription.Right + TBSelectedName.Margin.Left;
+            int rightMargin = TBSelectedName.Margin.Right;
+
+            BSelectPath.Left = Width - BSelectPath.Width;
+            BSelectPath.Height = Height;
+            TBSelectedName.Left = left;
+            TBSelectedName.Width = Math.Max(0, BSelectPath.Left - left - rightMargin);
+            TBSelectedName.Height = Height;
         }
 
         // pri resize Controlu musim prepocitat TextBox, ktery vyplnuje prostredek Controlu mezi Labelem

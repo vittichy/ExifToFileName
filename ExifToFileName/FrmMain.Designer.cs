@@ -29,366 +29,350 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
-            this.TCMain = new System.Windows.Forms.TabControl();
-            this.TPFilenames = new System.Windows.Forms.TabPage();
-            this.CBMoveDuplicates = new System.Windows.Forms.CheckBox();
-            this.CBMoveMode = new System.Windows.Forms.CheckBox();
-            this.TBDupSubFolder = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.TBForepart = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.BGo = new System.Windows.Forms.Button();
-            this.SPDestination = new ExifToFileName.UCtrlSelectPath();
-            this.SPSource = new ExifToFileName.UCtrlSelectPath();
-            this.TPAdvanced = new System.Windows.Forms.TabPage();
-            this.GBVariables = new System.Windows.Forms.GroupBox();
-            this.LBVariables = new System.Windows.Forms.ListBox();
-            this.GBNoExif = new System.Windows.Forms.GroupBox();
-            this.TBNoExifFilename = new System.Windows.Forms.TextBox();
-            this.GBExifFilenames = new System.Windows.Forms.GroupBox();
-            this.CBIgnoreSubfolder = new System.Windows.Forms.CheckBox();
-            this.TBExifFilename = new System.Windows.Forms.TextBox();
-            this.CBCreateDaySubDirectory = new System.Windows.Forms.CheckBox();
-            this.TPLog = new System.Windows.Forms.TabPage();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.CBShowErrorLog = new System.Windows.Forms.CheckBox();
-            this.TCMain.SuspendLayout();
-            this.TPFilenames.SuspendLayout();
-            this.TPAdvanced.SuspendLayout();
-            this.GBVariables.SuspendLayout();
-            this.GBNoExif.SuspendLayout();
-            this.GBExifFilenames.SuspendLayout();
-            this.TPLog.SuspendLayout();
-            this.groupBox2.SuspendLayout();
-            this.SuspendLayout();
+            TCMain = new System.Windows.Forms.TabControl();
+            TPFilenames = new System.Windows.Forms.TabPage();
+            CBMoveDuplicates = new System.Windows.Forms.CheckBox();
+            CBMoveMode = new System.Windows.Forms.CheckBox();
+            TBDupSubFolder = new System.Windows.Forms.TextBox();
+            label3 = new System.Windows.Forms.Label();
+            TBForepart = new System.Windows.Forms.TextBox();
+            label1 = new System.Windows.Forms.Label();
+            BGo = new System.Windows.Forms.Button();
+            SPDestination = new UCtrlSelectPath();
+            SPSource = new UCtrlSelectPath();
+            TPAdvanced = new System.Windows.Forms.TabPage();
+            GBVariables = new System.Windows.Forms.GroupBox();
+            LBVariables = new System.Windows.Forms.ListBox();
+            GBNoExif = new System.Windows.Forms.GroupBox();
+            TBNoExifFilename = new System.Windows.Forms.TextBox();
+            GBExifFilenames = new System.Windows.Forms.GroupBox();
+            CBIgnoreSubfolder = new System.Windows.Forms.CheckBox();
+            TBExifFilename = new System.Windows.Forms.TextBox();
+            CBCreateDaySubDirectory = new System.Windows.Forms.CheckBox();
+            TPLog = new System.Windows.Forms.TabPage();
+            groupBox2 = new System.Windows.Forms.GroupBox();
+            CBShowErrorLog = new System.Windows.Forms.CheckBox();
+            TCMain.SuspendLayout();
+            TPFilenames.SuspendLayout();
+            TPAdvanced.SuspendLayout();
+            GBVariables.SuspendLayout();
+            GBNoExif.SuspendLayout();
+            GBExifFilenames.SuspendLayout();
+            TPLog.SuspendLayout();
+            groupBox2.SuspendLayout();
+            SuspendLayout();
             // 
             // TCMain
             // 
-            this.TCMain.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.TCMain.Controls.Add(this.TPFilenames);
-            this.TCMain.Controls.Add(this.TPAdvanced);
-            this.TCMain.Controls.Add(this.TPLog);
-            this.TCMain.Location = new System.Drawing.Point(12, 15);
-            this.TCMain.Margin = new System.Windows.Forms.Padding(4);
-            this.TCMain.Name = "TCMain";
-            this.TCMain.SelectedIndex = 0;
-            this.TCMain.Size = new System.Drawing.Size(823, 202);
-            this.TCMain.TabIndex = 0;
+            TCMain.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TCMain.Controls.Add(TPFilenames);
+            TCMain.Controls.Add(TPAdvanced);
+            TCMain.Controls.Add(TPLog);
+            TCMain.Location = new System.Drawing.Point(12, 19);
+            TCMain.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TCMain.Name = "TCMain";
+            TCMain.SelectedIndex = 0;
+            TCMain.Size = new System.Drawing.Size(823, 252);
+            TCMain.TabIndex = 0;
             // 
             // TPFilenames
             // 
-            this.TPFilenames.BackColor = System.Drawing.SystemColors.Control;
-            this.TPFilenames.Controls.Add(this.CBMoveDuplicates);
-            this.TPFilenames.Controls.Add(this.CBMoveMode);
-            this.TPFilenames.Controls.Add(this.TBDupSubFolder);
-            this.TPFilenames.Controls.Add(this.label3);
-            this.TPFilenames.Controls.Add(this.TBForepart);
-            this.TPFilenames.Controls.Add(this.label1);
-            this.TPFilenames.Controls.Add(this.BGo);
-            this.TPFilenames.Controls.Add(this.SPDestination);
-            this.TPFilenames.Controls.Add(this.SPSource);
-            this.TPFilenames.Location = new System.Drawing.Point(4, 25);
-            this.TPFilenames.Margin = new System.Windows.Forms.Padding(4);
-            this.TPFilenames.Name = "TPFilenames";
-            this.TPFilenames.Padding = new System.Windows.Forms.Padding(4);
-            this.TPFilenames.Size = new System.Drawing.Size(815, 173);
-            this.TPFilenames.TabIndex = 0;
-            this.TPFilenames.Text = "Paths";
+            TPFilenames.BackColor = System.Drawing.SystemColors.Control;
+            TPFilenames.Controls.Add(CBMoveDuplicates);
+            TPFilenames.Controls.Add(CBMoveMode);
+            TPFilenames.Controls.Add(TBDupSubFolder);
+            TPFilenames.Controls.Add(label3);
+            TPFilenames.Controls.Add(TBForepart);
+            TPFilenames.Controls.Add(label1);
+            TPFilenames.Controls.Add(BGo);
+            TPFilenames.Controls.Add(SPDestination);
+            TPFilenames.Controls.Add(SPSource);
+            TPFilenames.Location = new System.Drawing.Point(4, 29);
+            TPFilenames.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TPFilenames.Name = "TPFilenames";
+            TPFilenames.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TPFilenames.Size = new System.Drawing.Size(815, 219);
+            TPFilenames.TabIndex = 0;
+            TPFilenames.Text = "Paths";
             // 
             // CBMoveDuplicates
             // 
-            this.CBMoveDuplicates.AutoSize = true;
-            this.CBMoveDuplicates.Location = new System.Drawing.Point(151, 76);
-            this.CBMoveDuplicates.Margin = new System.Windows.Forms.Padding(4);
-            this.CBMoveDuplicates.Name = "CBMoveDuplicates";
-            this.CBMoveDuplicates.Size = new System.Drawing.Size(164, 20);
-            this.CBMoveDuplicates.TabIndex = 102;
-            this.CBMoveDuplicates.Text = "Copy\\Move duplicates";
-            this.CBMoveDuplicates.UseVisualStyleBackColor = true;
-            this.CBMoveDuplicates.CheckedChanged += new System.EventHandler(this.CBMoveDuplicates_CheckedChanged);
+            CBMoveDuplicates.AutoSize = true;
+            CBMoveDuplicates.Location = new System.Drawing.Point(151, 95);
+            CBMoveDuplicates.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            CBMoveDuplicates.Name = "CBMoveDuplicates";
+            CBMoveDuplicates.Size = new System.Drawing.Size(180, 24);
+            CBMoveDuplicates.TabIndex = 102;
+            CBMoveDuplicates.Text = "Copy\\Move duplicates";
+            CBMoveDuplicates.UseVisualStyleBackColor = true;
+            CBMoveDuplicates.CheckedChanged += CBMoveDuplicates_CheckedChanged;
             // 
             // CBMoveMode
             // 
-            this.CBMoveMode.AutoSize = true;
-            this.CBMoveMode.Location = new System.Drawing.Point(16, 76);
-            this.CBMoveMode.Margin = new System.Windows.Forms.Padding(4);
-            this.CBMoveMode.Name = "CBMoveMode";
-            this.CBMoveMode.Size = new System.Drawing.Size(101, 20);
-            this.CBMoveMode.TabIndex = 101;
-            this.CBMoveMode.Text = "Move mode";
-            this.CBMoveMode.UseVisualStyleBackColor = true;
+            CBMoveMode.AutoSize = true;
+            CBMoveMode.Location = new System.Drawing.Point(16, 95);
+            CBMoveMode.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            CBMoveMode.Name = "CBMoveMode";
+            CBMoveMode.Size = new System.Drawing.Size(111, 24);
+            CBMoveMode.TabIndex = 101;
+            CBMoveMode.Text = "Move mode";
+            CBMoveMode.UseVisualStyleBackColor = true;
             // 
             // TBDupSubFolder
             // 
-            this.TBDupSubFolder.Location = new System.Drawing.Point(151, 103);
-            this.TBDupSubFolder.Margin = new System.Windows.Forms.Padding(4);
-            this.TBDupSubFolder.Name = "TBDupSubFolder";
-            this.TBDupSubFolder.Size = new System.Drawing.Size(223, 22);
-            this.TBDupSubFolder.TabIndex = 20;
-            this.TBDupSubFolder.Text = "_duplicates";
+            TBDupSubFolder.Location = new System.Drawing.Point(151, 129);
+            TBDupSubFolder.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TBDupSubFolder.Name = "TBDupSubFolder";
+            TBDupSubFolder.Size = new System.Drawing.Size(223, 27);
+            TBDupSubFolder.TabIndex = 20;
+            TBDupSubFolder.Text = "_duplicates";
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(12, 107);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(130, 16);
-            this.label3.TabIndex = 14;
-            this.label3.Text = "Duplicates subfolder";
+            label3.AutoSize = true;
+            label3.Location = new System.Drawing.Point(12, 134);
+            label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(146, 20);
+            label3.TabIndex = 14;
+            label3.Text = "Duplicates subfolder";
             // 
             // TBForepart
             // 
-            this.TBForepart.Location = new System.Drawing.Point(151, 138);
-            this.TBForepart.Margin = new System.Windows.Forms.Padding(4);
-            this.TBForepart.Name = "TBForepart";
-            this.TBForepart.Size = new System.Drawing.Size(223, 22);
-            this.TBForepart.TabIndex = 30;
-            this.TBForepart.Text = "Forepart";
+            TBForepart.Location = new System.Drawing.Point(151, 172);
+            TBForepart.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TBForepart.Name = "TBForepart";
+            TBForepart.Size = new System.Drawing.Size(223, 27);
+            TBForepart.TabIndex = 30;
+            TBForepart.Text = "Forepart";
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 142);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(112, 16);
-            this.label1.TabIndex = 10;
-            this.label1.Text = "Filename forepart";
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(12, 178);
+            label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(127, 20);
+            label1.TabIndex = 10;
+            label1.Text = "Filename forepart";
             // 
             // BGo
             // 
-            this.BGo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.BGo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.BGo.Location = new System.Drawing.Point(571, 81);
-            this.BGo.Margin = new System.Windows.Forms.Padding(4);
-            this.BGo.Name = "BGo";
-            this.BGo.Size = new System.Drawing.Size(233, 81);
-            this.BGo.TabIndex = 100;
-            this.BGo.Text = "Go";
-            this.BGo.UseVisualStyleBackColor = true;
-            this.BGo.Click += new System.EventHandler(this.BGo_Click);
+            BGo.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            BGo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 238);
+            BGo.Location = new System.Drawing.Point(571, 101);
+            BGo.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            BGo.Name = "BGo";
+            BGo.Size = new System.Drawing.Size(233, 101);
+            BGo.TabIndex = 100;
+            BGo.Text = "Go";
+            BGo.UseVisualStyleBackColor = true;
+            BGo.Click += BGo_Click;
             // 
             // SPDestination
             // 
-            this.SPDestination.Caption = "Destination";
-            this.SPDestination.CaptionTextAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.SPDestination.CaptionWidth = 66;
-            this.SPDestination.Location = new System.Drawing.Point(8, 43);
-            this.SPDestination.Margin = new System.Windows.Forms.Padding(5);
-            this.SPDestination.Name = "SPDestination";
-            this.SPDestination.RootFolder = System.Environment.SpecialFolder.MyComputer;
-            this.SPDestination.SelectedFolder = "";
-            this.SPDestination.ShowNewFolderButton = false;
-            this.SPDestination.Size = new System.Drawing.Size(796, 25);
-            this.SPDestination.TabIndex = 1;
-            this.SPDestination.OnSelectedFolderChange += new System.EventHandler(this.SPDestination_OnSelectedFolderChange);
+            SPDestination.Caption = "Destination";
+            SPDestination.CaptionTextAlign = System.Drawing.ContentAlignment.TopLeft;
+            SPDestination.CaptionWidth = 66;
+            SPDestination.Location = new System.Drawing.Point(8, 54);
+            SPDestination.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            SPDestination.Name = "SPDestination";
+            SPDestination.RootFolder = System.Environment.SpecialFolder.MyComputer;
+            SPDestination.SelectedFolder = "";
+            SPDestination.ShowNewFolderButton = false;
+            SPDestination.Size = new System.Drawing.Size(796, 31);
+            SPDestination.TabIndex = 1;
+            SPDestination.OnSelectedFolderChange += SPDestination_OnSelectedFolderChange;
             // 
             // SPSource
             // 
-            this.SPSource.Caption = "Source";
-            this.SPSource.CaptionTextAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.SPSource.CaptionWidth = 66;
-            this.SPSource.Location = new System.Drawing.Point(8, 10);
-            this.SPSource.Margin = new System.Windows.Forms.Padding(5);
-            this.SPSource.Name = "SPSource";
-            this.SPSource.RootFolder = System.Environment.SpecialFolder.MyComputer;
-            this.SPSource.SelectedFolder = "";
-            this.SPSource.ShowNewFolderButton = false;
-            this.SPSource.Size = new System.Drawing.Size(796, 25);
-            this.SPSource.TabIndex = 0;
-            this.SPSource.OnSelectedFolderChange += new System.EventHandler(this.SPSource_OnSelectedFolderChange);
+            SPSource.Caption = "Source";
+            SPSource.CaptionTextAlign = System.Drawing.ContentAlignment.TopLeft;
+            SPSource.CaptionWidth = 66;
+            SPSource.Location = new System.Drawing.Point(8, 12);
+            SPSource.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            SPSource.Name = "SPSource";
+            SPSource.RootFolder = System.Environment.SpecialFolder.MyComputer;
+            SPSource.SelectedFolder = "";
+            SPSource.ShowNewFolderButton = false;
+            SPSource.Size = new System.Drawing.Size(796, 31);
+            SPSource.TabIndex = 0;
+            SPSource.OnSelectedFolderChange += SPSource_OnSelectedFolderChange;
             // 
             // TPAdvanced
             // 
-            this.TPAdvanced.BackColor = System.Drawing.SystemColors.Control;
-            this.TPAdvanced.Controls.Add(this.GBVariables);
-            this.TPAdvanced.Controls.Add(this.GBNoExif);
-            this.TPAdvanced.Controls.Add(this.GBExifFilenames);
-            this.TPAdvanced.Location = new System.Drawing.Point(4, 25);
-            this.TPAdvanced.Margin = new System.Windows.Forms.Padding(4);
-            this.TPAdvanced.Name = "TPAdvanced";
-            this.TPAdvanced.Padding = new System.Windows.Forms.Padding(4);
-            this.TPAdvanced.Size = new System.Drawing.Size(815, 173);
-            this.TPAdvanced.TabIndex = 1;
-            this.TPAdvanced.Text = "Advanced";
+            TPAdvanced.BackColor = System.Drawing.SystemColors.Control;
+            TPAdvanced.Controls.Add(GBVariables);
+            TPAdvanced.Controls.Add(GBNoExif);
+            TPAdvanced.Controls.Add(GBExifFilenames);
+            TPAdvanced.Location = new System.Drawing.Point(4, 29);
+            TPAdvanced.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TPAdvanced.Name = "TPAdvanced";
+            TPAdvanced.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TPAdvanced.Size = new System.Drawing.Size(815, 219);
+            TPAdvanced.TabIndex = 1;
+            TPAdvanced.Text = "Advanced";
             // 
             // GBVariables
             // 
-            this.GBVariables.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.GBVariables.Controls.Add(this.LBVariables);
-            this.GBVariables.Location = new System.Drawing.Point(653, 12);
-            this.GBVariables.Margin = new System.Windows.Forms.Padding(4);
-            this.GBVariables.Name = "GBVariables";
-            this.GBVariables.Padding = new System.Windows.Forms.Padding(4);
-            this.GBVariables.Size = new System.Drawing.Size(148, 145);
-            this.GBVariables.TabIndex = 13;
-            this.GBVariables.TabStop = false;
-            this.GBVariables.Text = "Variables";
+            GBVariables.Anchor = System.Windows.Forms.AnchorStyles.None;
+            GBVariables.Controls.Add(LBVariables);
+            GBVariables.Location = new System.Drawing.Point(653, 15);
+            GBVariables.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            GBVariables.Name = "GBVariables";
+            GBVariables.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            GBVariables.Size = new System.Drawing.Size(148, 181);
+            GBVariables.TabIndex = 13;
+            GBVariables.TabStop = false;
+            GBVariables.Text = "Variables";
             // 
             // LBVariables
             // 
-            this.LBVariables.FormattingEnabled = true;
-            this.LBVariables.ItemHeight = 16;
-            this.LBVariables.Items.AddRange(new object[] {
-            "%forepart%",
-            "%year%",
-            "%month%",
-            "%day%",
-            "%hour%",
-            "%minute%",
-            "%second%",
-            "%number%",
-            "%noexifnumber%",
-            "%dayname%",
-            "%daynameshort%",
-            "%equip1%",
-            "%equipfull%"});
-            this.LBVariables.Location = new System.Drawing.Point(8, 23);
-            this.LBVariables.Margin = new System.Windows.Forms.Padding(4);
-            this.LBVariables.Name = "LBVariables";
-            this.LBVariables.Size = new System.Drawing.Size(131, 116);
-            this.LBVariables.TabIndex = 50;
-            this.LBVariables.SelectedIndexChanged += new System.EventHandler(this.LBVariables_SelectedIndexChanged);
-            this.LBVariables.MouseDown += new System.Windows.Forms.MouseEventHandler(this.LBVariables_MouseDown);
+            LBVariables.FormattingEnabled = true;
+            LBVariables.Items.AddRange(new object[] { "%forepart%", "%year%", "%month%", "%day%", "%hour%", "%minute%", "%second%", "%number%", "%noexifnumber%", "%dayname%", "%daynameshort%", "%equip1%", "%equipfull%" });
+            LBVariables.Location = new System.Drawing.Point(8, 29);
+            LBVariables.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            LBVariables.Name = "LBVariables";
+            LBVariables.Size = new System.Drawing.Size(131, 144);
+            LBVariables.TabIndex = 50;
+            LBVariables.SelectedIndexChanged += LBVariables_SelectedIndexChanged;
+            LBVariables.MouseDown += LBVariables_MouseDown;
             // 
             // GBNoExif
             // 
-            this.GBNoExif.Controls.Add(this.TBNoExifFilename);
-            this.GBNoExif.Location = new System.Drawing.Point(8, 100);
-            this.GBNoExif.Margin = new System.Windows.Forms.Padding(4);
-            this.GBNoExif.Name = "GBNoExif";
-            this.GBNoExif.Padding = new System.Windows.Forms.Padding(4);
-            this.GBNoExif.Size = new System.Drawing.Size(637, 58);
-            this.GBNoExif.TabIndex = 12;
-            this.GBNoExif.TabStop = false;
-            this.GBNoExif.Text = "No exif filename";
+            GBNoExif.Controls.Add(TBNoExifFilename);
+            GBNoExif.Location = new System.Drawing.Point(8, 125);
+            GBNoExif.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            GBNoExif.Name = "GBNoExif";
+            GBNoExif.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            GBNoExif.Size = new System.Drawing.Size(637, 72);
+            GBNoExif.TabIndex = 12;
+            GBNoExif.TabStop = false;
+            GBNoExif.Text = "No exif filename";
             // 
             // TBNoExifFilename
             // 
-            this.TBNoExifFilename.AllowDrop = true;
-            this.TBNoExifFilename.Location = new System.Drawing.Point(9, 23);
-            this.TBNoExifFilename.Margin = new System.Windows.Forms.Padding(4);
-            this.TBNoExifFilename.Name = "TBNoExifFilename";
-            this.TBNoExifFilename.Size = new System.Drawing.Size(619, 22);
-            this.TBNoExifFilename.TabIndex = 40;
-            this.TBNoExifFilename.Text = "NoExifInfo_%noexifnumber%_%number%";
-            this.TBNoExifFilename.DragDrop += new System.Windows.Forms.DragEventHandler(this.TBExifFilename_DragDrop);
-            this.TBNoExifFilename.DragEnter += new System.Windows.Forms.DragEventHandler(this.TBExifFilename_DragEnter);
+            TBNoExifFilename.AllowDrop = true;
+            TBNoExifFilename.Location = new System.Drawing.Point(9, 29);
+            TBNoExifFilename.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TBNoExifFilename.Name = "TBNoExifFilename";
+            TBNoExifFilename.Size = new System.Drawing.Size(619, 27);
+            TBNoExifFilename.TabIndex = 40;
+            TBNoExifFilename.Text = "NoExifInfo_%noexifnumber%_%number%";
+            TBNoExifFilename.DragDrop += TBExifFilename_DragDrop;
+            TBNoExifFilename.DragEnter += TBExifFilename_DragEnter;
             // 
             // GBExifFilenames
             // 
-            this.GBExifFilenames.Controls.Add(this.CBIgnoreSubfolder);
-            this.GBExifFilenames.Controls.Add(this.TBExifFilename);
-            this.GBExifFilenames.Controls.Add(this.CBCreateDaySubDirectory);
-            this.GBExifFilenames.Location = new System.Drawing.Point(8, 7);
-            this.GBExifFilenames.Margin = new System.Windows.Forms.Padding(4);
-            this.GBExifFilenames.Name = "GBExifFilenames";
-            this.GBExifFilenames.Padding = new System.Windows.Forms.Padding(4);
-            this.GBExifFilenames.Size = new System.Drawing.Size(637, 85);
-            this.GBExifFilenames.TabIndex = 11;
-            this.GBExifFilenames.TabStop = false;
-            this.GBExifFilenames.Text = "Exif filename";
+            GBExifFilenames.Controls.Add(CBIgnoreSubfolder);
+            GBExifFilenames.Controls.Add(TBExifFilename);
+            GBExifFilenames.Controls.Add(CBCreateDaySubDirectory);
+            GBExifFilenames.Location = new System.Drawing.Point(8, 9);
+            GBExifFilenames.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            GBExifFilenames.Name = "GBExifFilenames";
+            GBExifFilenames.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            GBExifFilenames.Size = new System.Drawing.Size(637, 106);
+            GBExifFilenames.TabIndex = 11;
+            GBExifFilenames.TabStop = false;
+            GBExifFilenames.Text = "Exif filename";
             // 
             // CBIgnoreSubfolder
             // 
-            this.CBIgnoreSubfolder.AutoSize = true;
-            this.CBIgnoreSubfolder.Location = new System.Drawing.Point(252, 55);
-            this.CBIgnoreSubfolder.Margin = new System.Windows.Forms.Padding(4);
-            this.CBIgnoreSubfolder.Name = "CBIgnoreSubfolder";
-            this.CBIgnoreSubfolder.Size = new System.Drawing.Size(184, 20);
-            this.CBIgnoreSubfolder.TabIndex = 30;
-            this.CBIgnoreSubfolder.Text = "Ignore original sub-folders";
-            this.CBIgnoreSubfolder.UseVisualStyleBackColor = true;
+            CBIgnoreSubfolder.AutoSize = true;
+            CBIgnoreSubfolder.Location = new System.Drawing.Point(252, 69);
+            CBIgnoreSubfolder.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            CBIgnoreSubfolder.Name = "CBIgnoreSubfolder";
+            CBIgnoreSubfolder.Size = new System.Drawing.Size(208, 24);
+            CBIgnoreSubfolder.TabIndex = 30;
+            CBIgnoreSubfolder.Text = "Ignore original sub-folders";
+            CBIgnoreSubfolder.UseVisualStyleBackColor = true;
             // 
             // TBExifFilename
             // 
-            this.TBExifFilename.AllowDrop = true;
-            this.TBExifFilename.Location = new System.Drawing.Point(9, 23);
-            this.TBExifFilename.Margin = new System.Windows.Forms.Padding(4);
-            this.TBExifFilename.Name = "TBExifFilename";
-            this.TBExifFilename.Size = new System.Drawing.Size(619, 22);
-            this.TBExifFilename.TabIndex = 10;
-            this.TBExifFilename.Text = "%forepart%_%year%%month%%day%_%hour%%minute%%second%";
-            this.TBExifFilename.DragDrop += new System.Windows.Forms.DragEventHandler(this.TBExifFilename_DragDrop);
-            this.TBExifFilename.DragEnter += new System.Windows.Forms.DragEventHandler(this.TBExifFilename_DragEnter);
+            TBExifFilename.AllowDrop = true;
+            TBExifFilename.Location = new System.Drawing.Point(9, 29);
+            TBExifFilename.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TBExifFilename.Name = "TBExifFilename";
+            TBExifFilename.Size = new System.Drawing.Size(619, 27);
+            TBExifFilename.TabIndex = 10;
+            TBExifFilename.Text = "%forepart%_%year%%month%%day%_%hour%%minute%%second%";
+            TBExifFilename.DragDrop += TBExifFilename_DragDrop;
+            TBExifFilename.DragEnter += TBExifFilename_DragEnter;
             // 
             // CBCreateDaySubDirectory
             // 
-            this.CBCreateDaySubDirectory.AutoSize = true;
-            this.CBCreateDaySubDirectory.Checked = true;
-            this.CBCreateDaySubDirectory.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.CBCreateDaySubDirectory.Location = new System.Drawing.Point(9, 55);
-            this.CBCreateDaySubDirectory.Margin = new System.Windows.Forms.Padding(4);
-            this.CBCreateDaySubDirectory.Name = "CBCreateDaySubDirectory";
-            this.CBCreateDaySubDirectory.Size = new System.Drawing.Size(177, 20);
-            this.CBCreateDaySubDirectory.TabIndex = 20;
-            this.CBCreateDaySubDirectory.Text = "Create DAY subdirectory";
-            this.CBCreateDaySubDirectory.UseVisualStyleBackColor = true;
+            CBCreateDaySubDirectory.AutoSize = true;
+            CBCreateDaySubDirectory.Checked = true;
+            CBCreateDaySubDirectory.CheckState = System.Windows.Forms.CheckState.Checked;
+            CBCreateDaySubDirectory.Location = new System.Drawing.Point(9, 69);
+            CBCreateDaySubDirectory.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            CBCreateDaySubDirectory.Name = "CBCreateDaySubDirectory";
+            CBCreateDaySubDirectory.Size = new System.Drawing.Size(192, 24);
+            CBCreateDaySubDirectory.TabIndex = 20;
+            CBCreateDaySubDirectory.Text = "Create DAY subdirectory";
+            CBCreateDaySubDirectory.UseVisualStyleBackColor = true;
             // 
             // TPLog
             // 
-            this.TPLog.BackColor = System.Drawing.SystemColors.Control;
-            this.TPLog.Controls.Add(this.groupBox2);
-            this.TPLog.Location = new System.Drawing.Point(4, 25);
-            this.TPLog.Margin = new System.Windows.Forms.Padding(4);
-            this.TPLog.Name = "TPLog";
-            this.TPLog.Padding = new System.Windows.Forms.Padding(4);
-            this.TPLog.Size = new System.Drawing.Size(815, 173);
-            this.TPLog.TabIndex = 3;
-            this.TPLog.Text = "Error log";
+            TPLog.BackColor = System.Drawing.SystemColors.Control;
+            TPLog.Controls.Add(groupBox2);
+            TPLog.Location = new System.Drawing.Point(4, 29);
+            TPLog.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TPLog.Name = "TPLog";
+            TPLog.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            TPLog.Size = new System.Drawing.Size(815, 219);
+            TPLog.TabIndex = 3;
+            TPLog.Text = "Error log";
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.CBShowErrorLog);
-            this.groupBox2.Location = new System.Drawing.Point(8, 5);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(4);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox2.Size = new System.Drawing.Size(268, 161);
-            this.groupBox2.TabIndex = 3;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Logging";
+            groupBox2.Controls.Add(CBShowErrorLog);
+            groupBox2.Location = new System.Drawing.Point(8, 6);
+            groupBox2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            groupBox2.Size = new System.Drawing.Size(268, 201);
+            groupBox2.TabIndex = 3;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Logging";
             // 
             // CBShowErrorLog
             // 
-            this.CBShowErrorLog.AutoSize = true;
-            this.CBShowErrorLog.Location = new System.Drawing.Point(8, 23);
-            this.CBShowErrorLog.Margin = new System.Windows.Forms.Padding(4);
-            this.CBShowErrorLog.Name = "CBShowErrorLog";
-            this.CBShowErrorLog.Size = new System.Drawing.Size(115, 20);
-            this.CBShowErrorLog.TabIndex = 0;
-            this.CBShowErrorLog.Text = "Show error log";
-            this.CBShowErrorLog.UseVisualStyleBackColor = true;
+            CBShowErrorLog.AutoSize = true;
+            CBShowErrorLog.Location = new System.Drawing.Point(8, 29);
+            CBShowErrorLog.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            CBShowErrorLog.Name = "CBShowErrorLog";
+            CBShowErrorLog.Size = new System.Drawing.Size(129, 24);
+            CBShowErrorLog.TabIndex = 0;
+            CBShowErrorLog.Text = "Show error log";
+            CBShowErrorLog.UseVisualStyleBackColor = true;
             // 
             // FrmMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(848, 226);
-            this.Controls.Add(this.TCMain);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(4);
-            this.Name = "FrmMain";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Exif to filename";
-            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FrmMain_FormClosed);
-            this.TCMain.ResumeLayout(false);
-            this.TPFilenames.ResumeLayout(false);
-            this.TPFilenames.PerformLayout();
-            this.TPAdvanced.ResumeLayout(false);
-            this.GBVariables.ResumeLayout(false);
-            this.GBNoExif.ResumeLayout(false);
-            this.GBNoExif.PerformLayout();
-            this.GBExifFilenames.ResumeLayout(false);
-            this.GBExifFilenames.PerformLayout();
-            this.TPLog.ResumeLayout(false);
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(848, 282);
+            Controls.Add(TCMain);
+            FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
+            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
+            Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            Name = "FrmMain";
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            Text = "Exif to filename";
+            FormClosed += FrmMain_FormClosed;
+            TCMain.ResumeLayout(false);
+            TPFilenames.ResumeLayout(false);
+            TPFilenames.PerformLayout();
+            TPAdvanced.ResumeLayout(false);
+            GBVariables.ResumeLayout(false);
+            GBNoExif.ResumeLayout(false);
+            GBNoExif.PerformLayout();
+            GBExifFilenames.ResumeLayout(false);
+            GBExifFilenames.PerformLayout();
+            TPLog.ResumeLayout(false);
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
+            ResumeLayout(false);
 
         }
 
