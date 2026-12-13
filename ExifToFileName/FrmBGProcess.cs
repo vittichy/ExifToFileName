@@ -217,7 +217,7 @@ namespace ExifToFileName
                 AddErrorLog(ref ErrorLog, errorPath, new IOException("Archive path could not be accessed."));
             }
 
-            int reportEvery = Math.Max(1, files.Count / 100);
+            int reportEvery = Math.Max(1, files.Count / 1000);
 
             for (int i = 0; i < files.Count; i++)
             {
@@ -242,7 +242,7 @@ namespace ExifToFileName
                 if (i == 0 || i == files.Count - 1 || i % reportEvery == 0)
                 {
                     string relativeFileName = Path.GetRelativePath(Path.GetFullPath(archiveRoot), fullPath);
-                    worker.ReportProgress(ratio, new ProcessProgressState(true, $"[{i + 1}/{files.Count}] ({ratio}%) ... {relativeFileName}"));
+                    worker.ReportProgress(ratio, new ProcessProgressState(true, $"[{i + 1}/{files.Count}] ... {relativeFileName}"));
                 }
             }
 
