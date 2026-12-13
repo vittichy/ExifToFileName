@@ -199,15 +199,23 @@ namespace Vt
 		}
 
 
-        public static long FileChecksum(string FileName)
-        {
-            // nacteni souboru
-            byte[] RawData = File.ReadAllBytes(FileName);
-            // vypocet adlera
-            Adler32 a = new Adler32();
-            a.Update(RawData);
-            return a.Value;
-        }
+		public static long FileChecksum(string FileName)
+		{
+			const int bufferSize = 1024 * 1024;
+			byte[] buffer = new byte[bufferSize];
+			Adler32 a = new Adler32();
+
+			using (FileStream stream = new FileStream(FileName, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize, FileOptions.SequentialScan))
+			{
+				int bytesRead;
+				while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0)
+				{
+					a.Update(buffer, 0, bytesRead);
+				}
+			}
+
+			return a.Value;
+		}
 	}
 
 }

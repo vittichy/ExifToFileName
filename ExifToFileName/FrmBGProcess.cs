@@ -183,6 +183,8 @@ namespace ExifToFileName
                 AddErrorLog(ref ErrorLog, errorPath, new IOException("Archive path could not be accessed."));
             }
 
+            int reportEvery = Math.Max(1, files.Count / 100);
+
             for (int i = 0; i < files.Count; i++)
             {
                 if (worker.CancellationPending)
@@ -203,8 +205,11 @@ namespace ExifToFileName
                 }
 
                 int ratio = ((i + 1) * 50) / files.Count;
-                string relativeFileName = Path.GetRelativePath(Path.GetFullPath(archiveRoot), fullPath);
-                worker.ReportProgress(ratio, "Calculating archive CRC (" + (i + 1) + "/" + files.Count + "): " + relativeFileName);
+                if (i == 0 || i == files.Count - 1 || i % reportEvery == 0)
+                {
+                    string relativeFileName = Path.GetRelativePath(Path.GetFullPath(archiveRoot), fullPath);
+                    worker.ReportProgress(ratio, "Calculating archive CRC (" + (i + 1) + "/" + files.Count + "): ... " + relativeFileName);
+                }
             }
 
             if (files.Count == 0)
@@ -217,11 +222,6 @@ namespace ExifToFileName
             }
 
             return archiveCrcs;
-        }
-
-        private void CheckPaths(string sourceRoot, string destinationRoot)
-        {
-            throw new NotImplementedException();
         }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
