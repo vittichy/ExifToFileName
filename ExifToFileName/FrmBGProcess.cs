@@ -477,6 +477,25 @@ namespace ExifToFileName
                 {
                     NewPath = AddSlash(NewPath + duplicateFolder);
                 }
+
+                if (CBCreateDaySubDirectoryChecked)
+                {
+                    if (exifDate.HasValue && exifDate.Value != DateTime.MinValue)
+                    {
+                        string Year = AddZero(exifDate.Value.Year.ToString(), 4);
+                        string Month = AddZero(exifDate.Value.Month.ToString(), 2);
+                        string Day = AddZero(exifDate.Value.Day.ToString(), 2);
+                        NewPath = AddSlash(NewPath + string.Format("{0}_{1}_{2}", Year, Month, Day));
+                    }
+                    else if (loadResult)
+                    {
+                        NewPath = AddSlash(NewPath + "_no_exif");
+                    }
+                    else
+                    {
+                        NewPath = AddSlash(NewPath + "_bad_files");
+                    }
+                }
             }
             else if (CBCreateDaySubDirectoryChecked)
             {
