@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Exif to filename"
         Width="880"
-        Height="360"
+        Height="330"
         MinWidth="760"
         MinHeight="320"
         WindowStartupLocation="CenterScreen"
@@ -23,8 +23,9 @@
                             <RowDefinition Height="36" />
                             <RowDefinition Height="36" />
                             <RowDefinition Height="36" />
-                            <RowDefinition Height="36" />
-                        </Grid.RowDefinitions>
+							<RowDefinition Height="36" />
+							<RowDefinition Height="36" />
+						</Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="145" />
                             <ColumnDefinition Width="*" />
@@ -35,21 +36,25 @@
                         <TextBox x:Name="SourcePathTextBox" Grid.Row="0" Grid.Column="1" Height="25" VerticalAlignment="Center" TextChanged="PathTextBox_TextChanged" />
                         <Button Grid.Row="0" Grid.Column="2" Height="25" Margin="4,0,0,0" Content="..." Click="SelectSourceFolder_Click" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Destination" />
-                        <TextBox x:Name="DestinationPathTextBox" Grid.Row="1" Grid.Column="1" Height="25" VerticalAlignment="Center" TextChanged="PathTextBox_TextChanged" />
-                        <Button Grid.Row="1" Grid.Column="2" Height="25" Margin="4,0,0,0" Content="..." Click="SelectDestinationFolder_Click" />
+						<TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Destination" />
+						<TextBox x:Name="DestinationPathTextBox" Grid.Row="1" Grid.Column="1" Height="25" VerticalAlignment="Center" TextChanged="PathTextBox_TextChanged" />
+						<Button Grid.Row="1" Grid.Column="2" Height="25" Margin="4,0,0,0" Content="..." Click="SelectDestinationFolder_Click" />
 
-                        <CheckBox x:Name="MoveModeCheckBox" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Content="Move mode" />
-                        <CheckBox x:Name="MoveDuplicatesCheckBox" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Content="Copy\Move duplicates" Checked="MoveDuplicatesCheckBox_Changed" Unchecked="MoveDuplicatesCheckBox_Changed" />
+						<TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Archive" />
+						<TextBox x:Name="ArchivePathTextBox" Grid.Row="2" Grid.Column="1" Height="25" VerticalAlignment="Center" TextChanged="ArchivePathTextBox_TextChanged" />
+						<Button Grid.Row="2" Grid.Column="2" Height="25" Margin="4,0,0,0" Content="..." Click="SelectArchiveFolder_Click" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Duplicates subfolder" />
-                        <TextBox x:Name="DuplicateSubfolderTextBox" Grid.Row="3" Grid.Column="1" Height="25" VerticalAlignment="Center" Text="_duplicates" />
+						<CheckBox x:Name="MoveModeCheckBox" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Content="Move mode" />
+                        <CheckBox x:Name="MoveDuplicatesCheckBox" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Content="Copy\Move duplicates" Checked="MoveDuplicatesCheckBox_Changed" Unchecked="MoveDuplicatesCheckBox_Changed" />
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Filename forepart" />
-                        <TextBox x:Name="ForepartTextBox" Grid.Row="4" Grid.Column="1" Height="25" VerticalAlignment="Center" Text="Forepart" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Duplicates subfolder" />
+                        <TextBox x:Name="DuplicateSubfolderTextBox" Grid.Row="4" Grid.Column="1" Height="25" VerticalAlignment="Center" Text="_duplicates" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Text="Filename forepart" />
+                        <TextBox x:Name="ForepartTextBox" Grid.Row="5" Grid.Column="1" Height="25" VerticalAlignment="Center" Text="Forepart" />
                     </Grid>
 
-                    <Button x:Name="GoButton" Grid.Column="1" Height="110" VerticalAlignment="Top" Margin="0,36,0,0" FontWeight="Bold" FontSize="16" Content="Go" IsEnabled="False" Click="GoButton_Click" />
+                    <Button x:Name="GoButton" Grid.Column="1" Height="110" VerticalAlignment="Top" Margin="0,0,0,0" FontWeight="Bold" FontSize="16" Content="Go" IsEnabled="False" Click="GoButton_Click" />
                 </Grid>
             </TabItem>
 

@@ -34,13 +34,13 @@
  *  
  */
 
+using Microsoft.Win32;
 using System;
 using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using Microsoft.Win32;
 using Vt.XmlConfig;
 
 namespace ExifToFileName
@@ -60,7 +60,8 @@ namespace ExifToFileName
 			GoButton.IsEnabled = !string.IsNullOrWhiteSpace(SourcePathTextBox.Text)
 							  && !string.IsNullOrWhiteSpace(DestinationPathTextBox.Text)
 							  && !string.IsNullOrWhiteSpace(NoExifFilenameTextBox.Text)
-							  && !string.IsNullOrWhiteSpace(ExifFilenameTextBox.Text);
+							  && !string.IsNullOrWhiteSpace(ExifFilenameTextBox.Text)
+							  && !string.IsNullOrWhiteSpace(ArchivePathTextBox.Text);
 		}
 
 		private void PathTextBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -78,7 +79,17 @@ namespace ExifToFileName
 			SelectFolder(DestinationPathTextBox, "Vyber cilovou slozku");
 		}
 
-		private void SelectFolder(TextBox target, string title)
+		private void SelectArchiveFolder_Click(object sender, RoutedEventArgs e)
+		{
+			SelectFolder(ArchivePathTextBox, "Vyber archivni slozku");
+        }
+
+        private void ArchivePathTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            EnableActions();
+        }
+
+        private void SelectFolder(TextBox target, string title)
 		{
 			var dialog = new OpenFolderDialog
 			{
@@ -137,6 +148,7 @@ namespace ExifToFileName
 
 			SourcePathTextBox.Text = config.GetString("SourcePath", SourcePathTextBox.Text);
 			DestinationPathTextBox.Text = config.GetString("DestinationPath", DestinationPathTextBox.Text);
+			ArchivePathTextBox.Text = config.GetString("ArchivePath", ArchivePathTextBox.Text);
 			ForepartTextBox.Text = config.GetString("Forepart", ForepartTextBox.Text);
 			ExifFilenameTextBox.Text = config.GetString("ExifFilename", ExifFilenameTextBox.Text);
 			NoExifFilenameTextBox.Text = config.GetString("NoExifFilename", NoExifFilenameTextBox.Text);
@@ -157,6 +169,7 @@ namespace ExifToFileName
 
 			config.SetString("SourcePath", SourcePathTextBox.Text.Trim());
 			config.SetString("DestinationPath", DestinationPathTextBox.Text.Trim());
+			config.SetString("ArchivePath", ArchivePathTextBox.Text.Trim());
 			config.SetString("Forepart", ForepartTextBox.Text.Trim());
 			config.SetString("ExifFilename", ExifFilenameTextBox.Text.Trim());
 			config.SetString("NoExifFilename", NoExifFilenameTextBox.Text.Trim());
